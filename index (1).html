@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferrari — Pengenalan Lengkap & Inovasi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ferrari-red:#C1121F;
+      --ferrari-black:#0b0b0b;
+      --ferrari-yellow:#FFD400;
+      --white:#ffffff;
+      --muted:#f6f6f6;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:'Montserrat',system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; color:var(--ferrari-black)}
+
+header{position:sticky; top:0; z-index:90; backdrop-filter:blur(6px)}
+.topbar{display:flex; align-items:center; gap:18px; justify-content:space-between; padding:18px; background:linear-gradient(90deg,var(--ferrari-red),#6b0b0b); color:var(--white)}
+.brand{display:flex; gap:12px; align-items:center}
+.emblem{width:84px; height:84px; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.emblem::before{content:''; position:absolute; inset:0; border-radius:14px; background:linear-gradient(90deg,#009246,#ffffff,#ce2b37); opacity:0.18}
+.shield{width:64px; height:80px; background:var(--ferrari-yellow); border-radius:8px; display:flex; align-items:center; justify-content:center; position:relative; z-index:2}
+.horse{font-size:34px; transform:scaleX(-1); filter:drop-shadow(0 4px 6px rgba(0,0,0,0.25));}
+.brand h1{margin:0; font-size:18px; font-weight:800}
+.brand small{display:block; font-weight:600; opacity:0.95}
+nav ul{display:flex; gap:10px; list-style:none; margin:0; padding:0}
+nav a{color:var(--white); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:700}
+nav a:hover{background:rgba(255,255,255,0.08)}
+
+.hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; padding:48px 20px; background:linear-gradient(180deg,var(--muted),#fff)}
+.hero .left h2{font-size:36px; margin:0 0 12px; font-weight:800}
+.hero .left p{font-size:16px; line-height:1.6; margin:0 0 16px}
+.hero .card{background:var(--white); padding:20px; border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,0.08)}
+.cta{display:inline-block; background:var(--ferrari-yellow); color:var(--ferrari-black); padding:12px 18px; border-radius:10px; font-weight:800; cursor:pointer}
+
+main{max-width:var(--max-width); margin:28px auto; padding:0 20px}
+section{margin:40px 0; padding:28px; border-radius:12px; background:linear-gradient(180deg,#fff,#fcfcfc); box-shadow:0 12px 40px rgba(11,11,11,0.04); overflow:hidden}
+section h3{margin:0 0 12px; font-size:22px; font-weight:800}
+section p{margin:0 0 14px; line-height:1.75; color:#222}
+
+.gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px}
+.media{position:relative; border-radius:12px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+.media img{width:100%; height:100%; min-height:160px; object-fit:cover; display:block; transition:transform 600ms cubic-bezier(.2,.9,.3,1)}
+.media:hover img{transform:scale(1.03)}
+
+.overlay{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:120; background:linear-gradient(135deg,rgba(12,12,12,0.92),rgba(193,18,31,0.7)); color:var(--white)}
+.slide{width:76%; max-width:980px; padding:28px; background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02)); border-radius:12px; text-align:center; backdrop-filter:blur(6px); box-shadow:0 30px 80px rgba(0,0,0,0.5); transform-origin:center}
+.slide h2{margin:0 0 8px; font-size:28px}
+.overlay .btns{display:flex; gap:12px; justify-content:center; margin-top:18px}
+.ghost-btn{background:transparent; border:2px solid rgba(255,255,255,0.18); color:var(--white); padding:8px 16px; border-radius:8px; font-weight:800; cursor:pointer}
+.solid-btn{background:var(--ferrari-yellow); color:var(--ferrari-black); border:none; padding:10px 18px; border-radius:10px; font-weight:800; cursor:pointer}
+
+.caption{position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,0.45); color:#fff; padding:6px 10px; border-radius:8px; font-weight:700; font-size:13px}
+footer{padding:34px 20px; text-align:center; color:#555}
+@media (max-width:980px){ .hero{grid-template-columns:1fr; padding:28px 14px} .emblem{width:64px; height:64px} }
+  </style>
+</head>
+<body>
+
+<!-- Overlay -->
+<div class="overlay" id="globalOverlay">
+  <div class="slide fx-zoom" id="slideMain">
+    <div style="display:flex; gap:14px; align-items:center; justify-content:center; margin-bottom:8px">
+      <div class="emblem"><div class="shield"><span class="horse">🐎</span></div></div>
+    </div>
+    <h2>FERRARI — Ikon Kecepatan & Inovasi</h2>
+    <p>Selamat datang. Jelajahi sejarah dan inovasi Ferrari dengan galeri lokal eksklusif.</p>
+    <div class="btns">
+      <button class="solid-btn" id="enterSite">Masuk</button>
+      <button class="ghost-btn" id="skipOverlay">Lewati</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="topbar" style="max-width:var(--max-width); margin:0 auto;">
+    <div class="brand">
+      <div class="emblem"><div class="shield"><span class="horse">🐎</span></div></div>
+      <div>
+        <h1>Ferrari — Galeri Lokal</h1>
+        <small>Koleksi Gambar dari Folder Anda</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="local-gallery" data-title="Galeri Ferrari" class="fx-slide-up">
+    <h3>Galeri Ferrari (Dari Folder Lokal)</h3>
+    <p>Berikut koleksi gambar Ferrari dari folder <strong>Ferrari website</strong> di perangkat Anda.</p>
+
+    <div class="gallery">
+      <div class="media"><img src="Ferrari website/1761207081160.jpg" alt="Ferrari 1"></div>
+      <div class="media"><img src="Ferrari website/1761207081167.jpg" alt="Ferrari 2"></div>
+      <div class="media"><img src="Ferrari website/1761207081172.jpg" alt="Ferrari 3"></div>
+      <div class="media"><img src="Ferrari website/1761810465901.jpg" alt="Ferrari 4"></div>
+      <div class="media"><img src="Ferrari website/1761810465911.jpg" alt="Ferrari 5"></div>
+      <div class="media"><img src="Ferrari website/1761810465917.jpg" alt="Ferrari 6"></div>
+      <div class="media"><img src="Ferrari website/1761810465926.jpg" alt="Ferrari 7"></div>
+      <div class="media"><img src="Ferrari website/1761810465932.jpg" alt="Ferrari 8"></div>
+      <div class="media"><img src="Ferrari website/1761810465941.jpg" alt="Ferrari 9"></div>
+      <div class="media"><img src="Ferrari website/1761810465947.jpg" alt="Ferrari 10"></div>
+      <div class="media"><img src="Ferrari website/1761810465956.jpg" alt="Ferrari 11"></div>
+      <div class="media"><img src="Ferrari website/1761810465963.jpg" alt="Ferrari 12"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Ferrari Gallery — Semua gambar diambil dari folder lokal Anda.</p>
+  </footer>
+</main>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const overlay = document.getElementById('globalOverlay');
+document.getElementById('enterSite').onclick = ()=>{ overlay.style.opacity=0; setTimeout(()=>overlay.remove(),450); }
+document.getElementById('skipOverlay').onclick = ()=>{ overlay.style.opacity=0; setTimeout(()=>overlay.remove(),450); }
+</script>
+
+</body>
+</html>
